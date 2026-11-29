@@ -1,0 +1,394 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #cfe6b8;
+  color: #3d3424;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 4px solid #6b4124;
+  background: #243028;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4e7c5;
+  color: #5c3b22;
+  border: 2px solid #8a5a32;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 10px;
+  box-shadow: 0 2px 0 #6b4124;
+}
+.icon-btn:hover { background: #fff6dc; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #3f6b45;
+  border-bottom: 3px solid #6b4124;
+}
+.code-title {
+  color: #f7f1df;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #1c2820;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 2px solid #6b8f62;
+  border-radius: 10px;
+  background: #1c2820;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #d7e7c4;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #f7f1df; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3f5c40;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #e7c56a;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #b7e38a;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #c4b89a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(#b7d7f0 0%, #d9efc4 42%, #8fbf6a 42%, #6fa85a 100%);
+}
+
+.stage {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.controls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 8;
+  box-sizing: border-box;
+  width: min(280px, calc(100% - 32px));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 14px;
+  background: #f7f1df;
+  border: 3px solid #6b4124;
+  border-radius: 18px;
+  box-shadow: 0 4px 0 #6b4124;
+}
+
+.drawing-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.drawing-select {
+  width: 100%;
+  font: inherit;
+  font-weight: 700;
+  padding: 6px 8px;
+  border: 2px solid #8a5a32;
+  border-radius: 10px;
+  background: #fff6dc;
+  color: #4a3018;
+}
+
+.transport {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.wood-btn {
+  background: #f4e7c5;
+  color: #4a3018;
+  border: 2px solid #8a5a32;
+  border-radius: 999px;
+  padding: 7px 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #6b4124;
+}
+.wood-btn:hover { background: #fff6dc; }
+.wood-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #6b4124; }
+.wood-btn.is-active {
+  background: #6eae4a;
+  color: #f7f1df;
+  border-color: #2f5d3a;
+}
+
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  align-items: center;
+}
+.slider-name {
+  font-weight: 700;
+  color: #3f6b45;
+}
+.slider-value {
+  font-variant-numeric: tabular-nums;
+  color: #5c3b22;
+  text-align: right;
+}
+.slider-hint {
+  grid-column: 1 / -1;
+  color: #6b5340;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.slider input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: #3f7d4e;
+  cursor: pointer;
+}
+
+/* A tilted rubber stamp plus the real error, over the canvas until the code runs. */
+.error-stamp {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%) rotate(-8deg);
+  z-index: 5;
+  max-width: min(440px, 80%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+}
+.error-stamp-mark {
+  padding: 6px 18px 8px;
+  border: 5px solid #c44545;
+  border-radius: 8px;
+  color: #c44545;
+  font-family: "Georgia", serif;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  background: rgba(196, 69, 69, 0.08);
+  box-shadow: inset 0 0 0 2px rgba(196, 69, 69, 0.45);
+}
+.error-stamp-message {
+  margin: 0;
+  max-height: 28vh;
+  overflow: auto;
+  padding: 10px 12px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #4a2a24;
+  background: rgba(255, 248, 236, 0.96);
+  border: 2px solid #a56b3c;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  pointer-events: auto;
+}
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* Pink penguin. Its feet sit on revealed ink, or on the grass at the bottom
+   of the meadow. penguin.mjs moves it with the arrow keys. */
+.penguin {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  z-index: 4;
+  width: 46px;
+  height: 54px;
+  margin-left: -23px;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+.penguin-body {
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  width: 34px;
+  height: 38px;
+  border-radius: 18px 18px 16px 16px;
+  background: #ff8fb8;
+  border: 2px solid #e36b98;
+  box-shadow: inset 0 -6px 0 rgba(227, 107, 152, 0.25);
+}
+.penguin-belly {
+  position: absolute;
+  left: 7px;
+  top: 14px;
+  width: 16px;
+  height: 18px;
+  border-radius: 10px;
+  background: #ffe4ef;
+}
+.penguin-eye {
+  position: absolute;
+  left: 20px;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3d3424;
+  box-shadow: 1px 1px 0 #fff inset;
+}
+.penguin-beak {
+  position: absolute;
+  left: 26px;
+  top: 16px;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 9px solid #f0a04a;
+}
+.penguin-flipper {
+  position: absolute;
+  left: 2px;
+  top: 24px;
+  width: 12px;
+  height: 16px;
+  border-radius: 8px;
+  background: #ffb3cf;
+  border: 2px solid #e36b98;
+  transform: rotate(18deg);
+  transform-origin: 80% 0;
+}
+.penguin-feet {
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 7px;
+  border-radius: 6px 6px 4px 4px;
+  background: #f0a04a;
+}
+.penguin-foot-left { left: 8px; }
+.penguin-foot-right { left: 24px; }
+.penguin.is-walking .penguin-body {
+  animation: penguin-waddle 0.28s ease-in-out infinite;
+}
+.penguin.is-airborne .penguin-flipper {
+  transform: rotate(-30deg);
+}
+@keyframes penguin-waddle {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
